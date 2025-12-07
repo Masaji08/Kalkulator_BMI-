@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator BMI - Cek Kesehatan Anda</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="header-top">
+                <h1><i class="fas fa-heartbeat"></i> Kalkulator BMI</h1>
+                <button id="theme-toggle" class="theme-toggle">
+                    <i class="fas fa-moon"></i>
+                    <i class="fas fa-sun"></i>
+                </button>
+            </div>
+            <p class="subtitle">Cek Indeks Massa Tubuh Anda dalam hitungan detik!</p> 
+        </header>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Input Section -->
+            <div class="input-section">
+                <div class="card">
+                    <h2><i class="fas fa-calculator"></i> Data Diri</h2>
+                    
+                    <div class="input-group">
+                        <label for="gender">
+                            <i class="fas fa-venus-mars"></i> Jenis Kelamin
+                        </label>
+                        <div class="gender-options">
+                            <button class="gender-btn active" data-gender="male">
+                                <i class="fas fa-male"></i> Laki-laki
+                            </button>
+                            <button class="gender-btn" data-gender="female">
+                                <i class="fas fa-female"></i> Perempuan
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="age">
+                            <i class="fas fa-birthday-cake"></i> Usia (tahun)
+                        </label>
+                        <input type="number" id="age" min="1" max="120" value="25">
+                        <div class="range-slider">
+                            <input type="range" id="age-slider" min="1" max="120" value="25">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="weight">
+                            <i class="fas fa-weight"></i> Berat Badan (kg)
+                        </label>
+                        <input type="number" id="weight" min="1" max="300" value="70">
+                        <div class="range-slider">
+                            <input type="range" id="weight-slider" min="1" max="300" value="70">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="height">
+                            <i class="fas fa-ruler-vertical"></i> Tinggi Badan (cm)
+                        </label>
+                        <input type="number" id="height" min="50" max="250" value="170">
+                        <div class="range-slider">
+                            <input type="range" id="height-slider" min="50" max="250" value="170">
+                        </div>
+                    </div>
+
+                    <button id="calculate-btn" class="calculate-btn">
+                        <i class="fas fa-calculator"></i> Hitung BMI
+                    </button>
+                    
+                    <button id="reset-btn" class="reset-btn">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Section -->
+            <div class="result-section">
+                <div class="card">
+                    <h2><i class="fas fa-chart-line"></i> Hasil BMI</h2>
+                    
+                    <div class="bmi-result" id="bmi-result">
+                        <div class="bmi-value">--</div>
+                        <div class="bmi-category">Masukkan data Anda</div>
+                        
+                        <div class="bmi-meter">
+                            <div class="meter-scale">
+                                <span class="underweight">Kurus</span>
+                                <span class="normal">Normal</span>
+                                <span class="overweight">Gemuk</span>
+                                <span class="obese">Obesitas</span>
+                            </div>
+                            <div class="meter-bar">
+                                <div class="meter-indicator" id="meter-indicator"></div>
+                            </div>
+                            <div class="meter-numbers">
+                                <span>15</span>
+                                <span>18.5</span>
+                                <span>25</span>
+                                <span>30</span>
+                                <span>40</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="recommendation" id="recommendation">
+                        <h3><i class="fas fa-lightbulb"></i> Rekomendasi</h3>
+                        <p>Silakan masukkan data untuk melihat rekomendasi kesehatan personal.</p>
+                    </div>
+
+                    <div class="history-section">
+                        <h3><i class="fas fa-history"></i> Riwayat</h3>
+                        <div class="history-list" id="history-list">
+                            <p class="empty-history">Belum ada riwayat perhitungan</p>
+                        </div>
+                        <button id="clear-history" class="clear-btn">
+                            <i class="fas fa-trash"></i> Hapus Riwayat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Info Section -->
+        <div class="info-section">
+            <div class="card">
+                <h2><i class="fas fa-info-circle"></i> Tentang BMI (Indeks Massa Tubuh)</h2>
+                <p class="info-description">
+                    <strong>Rumus BMI Global:</strong> BMI = Berat Badan (kg) / (Tinggi Badan (m) × Tinggi Badan (m))<br>
+                    Kategori ini sesuai dengan standar Organisasi Kesehatan Dunia (WHO)
+                </p>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-category underweight">
+                            <h3>< 18.5</h3>
+                            <p>Kurus (Underweight)</p>
+                        </div>
+                        <p>Perlu menambah berat badan secara sehat dengan nutrisi seimbang</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-category normal">
+                            <h3>18.5 - 24.9</h3>
+                            <p>Normal (Ideal)</p>
+                        </div>
+                        <p>Pertahankan berat badan dengan pola makan dan olahraga teratur</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-category overweight">
+                            <h3>25 - 29.9</h3>
+                            <p>Gemuk (Overweight)</p>
+                        </div>
+                        <p>Disarankan untuk mengurangi berat badan dengan olahraga rutin</p>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-category obese">
+                            <h3>≥ 30</h3>
+                            <p>Obesitas</p>
+                        </div>
+                        <p>Konsultasi dengan dokter untuk program penurunan berat badan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p><i class="fas fa-heart"></i> Ingat: BMI hanya sebagai indikator awal. Konsultasi dengan dokter untuk penilaian kesehatan yang lengkap.</p>
+            <p class="copyright">
+                © 2025 Kalkulator BMI | Dibuat dengan <i class="fas fa-heart"></i> oleh <strong>Muhamad Aji Satrio</strong> untuk kesehatan Indonesia
+            </p>
+            <p class="creator-info">
+                <i class="fas fa-user-graduate"></i> Muhamad Aji Satrio | Web Developer
+            </p>
+        </footer>
+    </div>
+
+    <script src="Script.js"></script>
+</body>
+</html>
